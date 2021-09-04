@@ -53,9 +53,8 @@ private void Start()
 
 private void Globalization_LangTextObserver(object sender, UpdateModeEventArgs updateModeEventArgs)
 {
-   congrats = globalization.SetText(0, 0);
-   wellcome = globalization.SetText(1, 0);
-   exit = globalization.SetText(1, 1);
+   congrats = Globalization<string, string, int>.GetGlobalizationInstance().SetText("Home", 0);
+   wellcome = Globalization<string, string, int>.GetGlobalizationInstance().SetText("Home", 1);
 }
 ```
 
