@@ -10,25 +10,44 @@ public partial class Globalization<TLangCode, GCollectionCode, KTextCode>
 ## Exemples
 
 ```csharp
-LanguageInfo<string, string, int> languagePtBr = new("pt_br");
-languagePtBr.textBookCollection = new();
-languagePtBr.textBookCollection.Add("Home", new()
+public void InitGlobalization()
 {
-    {0, "Olá"},
-    {1, "Seja Bem-Vindo"}
-});
-
-LanguageInfo<string, string, int> languageEn = new("en", new()
-{
-    {"Home", new()
+    LanguageInfo<string, string, int> languagePtBr = new("pt_br");
+    languagePtBr.textBookCollection = new();
+    languagePtBr.textBookCollection.Add("Home", new()
     {
-        { 0, "Hello" },
-        { 1, "Wellcome" }
-    }}
-});
+        {0, "Olá"},
+        {1, "Seja Bem-Vindo"}
+    });
+
+    LanguageInfo<string, string, int> languageEn = new("en", new()
+    {
+        {"Home", new()
+        {
+            { 0, "Hello" },
+            { 1, "Wellcome" }
+        }}
+    });
 
 Globalization<string, string, int> globalization = 
     new(new() {languagePtBr, languageEn}, "pt_br");
+}
+```
+```csharp
+public void InitGlobalization() 
+{
+    //...
+    Globalization<string, string, int>.SetGlobalizationInstance(new(languageInfos, "en"));
+    Globalization<string, string, int>.GetGlobalizationInstance().LangTextObserver += Globalization_LangTextObserver;
+
+    Globalization<string, string, int>.GetGlobalizationInstance().StartGlobalization();
+}
+
+private void Globalization_LangTextObserver(object sender, UpdateModeEventArgs updateModeEventArgs)
+{
+    congrats = Globalization<string, string, int>.GetGlobalizationInstance().SetText("Home", 0);
+    wellcome = Globalization<string, string, int>.GetGlobalizationInstance().SetText("Home", 1);
+}
 ```
 
 ## Constructors
