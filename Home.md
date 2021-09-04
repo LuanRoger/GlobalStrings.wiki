@@ -14,40 +14,41 @@ private string wellcome;
 
 public void ChangeLanguageTest()
 {
-   Start();
-   Assert.Equal("Olá", congrats);
-   Assert.Equal("Seja Bem-Vindo", wellcome);
+    Start();
+    Assert.Equal("Olá", congrats);
+    Assert.Equal("Seja Bem-Vindo", wellcome);
 
-   globalization.UpdateLang(1);
+    Globalization<string, string, int>.GetGlobalizationInstance().UpdateLang("en");
 
-   Assert.Equal("Hello", congrats);
-   Assert.Equal("Wellcome", wellcome);
+    Assert.Equal("Hello", congrats);
+    Assert.Equal("Wellcome", wellcome);
 }
 
 private void Start()
 {
-   LanguageInfo<int, int, int> languagePtBr = new(0);
-   languagePtBr.textBookCollection = new();
-   languagePtBr.textBookCollection.Add(0, new Dictionary<int, string>());
-   languagePtBr.textBookCollection.Add(1, new Dictionary<int, string>());
-   languagePtBr.textBookCollection[0].Add(0, "Olá");
-   languagePtBr.textBookCollection[1].Add(0, "Seja Bem-Vindo");
-   languagePtBr.textBookCollection[1].Add(1, "Sair");
+    LanguageInfo<string, string, int> languagePtBr = new("pt_br");
+    languagePtBr.textBookCollection = new();
+    languagePtBr.textBookCollection.Add("Home", new()
+    {
+        {0, "Olá"},
+        {1, "Seja Bem-Vindo"}
+    });
 
-   LanguageInfo<int, int, int> languageEn = new(1);
-   languageEn.textBookCollection = new();
-   languageEn.textBookCollection.Add(0, new Dictionary<int, string>());
-   languageEn.textBookCollection.Add(1, new Dictionary<int, string>());
-   languageEn.textBookCollection[0].Add(0, "Hello");
-   languageEn.textBookCollection[1].Add(0, "Wellcome");
-   languageEn.textBookCollection[1].Add(1, "Exit");
+    LanguageInfo<string, string, int> languageEn = new("en", new()
+    {
+        {"Home", new()
+        {
+            { 0, "Hello" },
+            { 1, "Wellcome" }
+         }}
+    });
 
-   List<LanguageInfo<int, int, int>> languageInfos = new(){languagePtBr, languageEn};
+    List<LanguageInfo<string, string, int>> languageInfos = new(){ languagePtBr, languageEn };;
 
-   globalization = new(languageInfos, 0);
-   globalization.LangTextObserver += Globalization_LangTextObserver;
+    Globalization<string, string, int>.SetGlobalizationInstance(new(languageInfos, "pt_br"));
+    Globalization<string, string, int>.GetGlobalizationInstance().LangTextObserver += Globalization_LangTextObserver;
 
-   globalization.StartGlobalization();
+    Globalization<string, string, int>.GetGlobalizationInstance().StartGlobalization();
 }
 
 private void Globalization_LangTextObserver(object sender, UpdateModeEventArgs updateModeEventArgs)
@@ -57,3 +58,11 @@ private void Globalization_LangTextObserver(object sender, UpdateModeEventArgs u
    exit = globalization.SetText(1, 1);
 }
 ```
+
+## Wiki Sections
+1. [Instalation](https://github.com/LuanRoger/GlobalStrings/wiki/Instalation)
+2. [Globalization](https://github.com/LuanRoger/GlobalStrings/wiki/Globalization)
+3. [LanguageInfo](https://github.com/LuanRoger/GlobalStrings/wiki/LanguageInfo)
+4. [TextBookCollection](https://github.com/LuanRoger/GlobalStrings/wiki/TextBookCollection)
+***
+### See also in [NuGet](https://www.nuget.org/packages/GlobalStrings)
