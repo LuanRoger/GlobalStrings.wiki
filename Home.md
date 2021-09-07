@@ -59,9 +59,9 @@ private void Globalization_LangTextObserver(object sender, UpdateModeEventArgs u
 ```
 
 ## Wiki Sections
-1. [Instalation](https://github.com/LuanRoger/GlobalStrings/wiki/Instalation)
-2. [Globalization](https://github.com/LuanRoger/GlobalStrings/wiki/Globalization)
-3. [LanguageInfo](https://github.com/LuanRoger/GlobalStrings/wiki/LanguageInfo)
-4. [TextBookCollection](https://github.com/LuanRoger/GlobalStrings/wiki/TextBookCollection)
+1. [Instalation](https://github.com/LuanRoger/GlobalStrings/wiki/2.-Instalation)
+2. [Globalization](https://github.com/LuanRoger/GlobalStrings/wiki/3.-Globalization)
+3. [LanguageInfo](https://github.com/LuanRoger/GlobalStrings/wiki/4.-LanguageInfo)
+4. [TextBookCollection](https://github.com/LuanRoger/GlobalStrings/wiki/5.-TextBookCollection)
 ***
 ### See also in [NuGet](https://www.nuget.org/packages/GlobalStrings)
