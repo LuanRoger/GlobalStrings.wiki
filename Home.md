@@ -60,7 +60,8 @@ private void Globalization_LangTextObserver(object sender, UpdateModeEventArgs u
 2. [Globalization](https://github.com/LuanRoger/GlobalStrings/wiki/3.-Globalization)
 3. [GlobalGlobalization](https://github.com/LuanRoger/GlobalStrings/wiki/4.-GlobalGlobalization)
 4. [LanguageInfo and TextBookCollection](https://github.com/LuanRoger/GlobalStrings/wiki/5.-LanguageInfo-and-TextBookCollection)
-5. TODO: JSON Serialization
+5. [JSON Serialization](https://github.com/LuanRoger/GlobalStrings/wiki/6.-JSON-Serialization)
+6. [GlobalizationJsonSerializer](https://github.com/LuanRoger/GlobalStrings/wiki/7.-GlobalizationJsonSerializer)
 
 ## Links
 - [NuGet](https://www.nuget.org/packages/GlobalStrings)
